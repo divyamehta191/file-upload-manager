@@ -1,0 +1,73 @@
+/* =========================
+   FULL WIDTH HEADER
+========================= */
+
+.header {
+  /* width: 100%; */
+  height: 70px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 30px;
+  border-radius: 14px;
+  background: #4f46e5; /* solid nice indigo */
+  color: white;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* =========================
+   TITLE
+========================= */
+
+.header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+}
+
+/* =========================
+   BUTTON GROUP
+========================= */
+
+.header div {
+  display: flex;
+  gap: 10px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.header button {
+  border: none;
+  padding: 8px 16px;
+
+  border-radius: 8px;
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+
+  transition: 0.2s ease;
+}
+
+/* hover */
+.header button:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* active tab */
+.header .active {
+  background: white;
+  color: #4f46e5;
+  font-weight: 600;
+}

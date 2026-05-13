@@ -1,38 +1,268 @@
-.App {
-  text-align: center;
+
+
+/* =========================
+   UPLOAD BOX (HOME)
+========================= */
+
+
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.gallery-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.gallery-card:hover {
+  transform: translateY(-4px);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.gallery-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+
+
+
+
+/* =========================
+   TOAST NOTIFICATIONS
+========================= */
+
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+  z-index: 999;
+}
+
+.toast {
+  width: 280px;
+  background: white;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  animation: slideUp 0.3s ease;
+}
+
+.toast-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.name {
+  font-weight: 500;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* PROGRESS BAR */
+.toast-bar {
+  width: 100%;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.toast-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  transition: width 0.3s ease;
+}
+
+/* ACTION BUTTONS */
+.toast-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.toast-actions button {
+  border: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.cancel-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.cancel-btn:hover {
+  background: #dc2626;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.retry-btn {
+  background: #e0f2fe;
+  color: #0369a1;
 }
 
-@keyframes App-logo-spin {
+.retry-btn:hover {
+  background: #0369a1;
+  color: white;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes slideUp {
   from {
-    transform: rotate(0deg);
+    transform: translateY(20px);
+    opacity: 0;
   }
   to {
-    transform: rotate(360deg);
+    transform: translateY(0);
+    opacity: 1;
   }
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.toast-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* RIGHT SIDE GROUP */
+.toast-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* STATUS BADGE */
+.status {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+/* DIFFERENT STATUS COLORS */
+.status.uploading {
+  background: #3b82f6;
+  color: white;
+}
+
+.status.success {
+  background: #22c55e;
+  color: white;
+}
+
+.status.failed {
+  background: #ef4444;
+  color: white;
+}
+
+.status.cancelled {
+  background: #9ca3af;
+  color: white;
+}
+
+/* PERCENT */
+.percent {
+  font-weight: 600;
+  color: white;
+}
+
+.toast-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toast-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* BASE STATUS */
+.status {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: white;
+}
+
+/* 5 STATUSES */
+
+/* idle */
+.status.idle {
+  background: #6b7280;
+}
+
+/* uploading */
+.status.uploading {
+  background: #3b82f6;
+  animation: pulse 1s infinite;
+}
+
+/* success */
+.status.success {
+  background: #22c55e;
+}
+
+/* failed */
+.status.failed {
+  background: #ef4444;
+}
+
+/* cancelled */
+.status.cancelled {
+  background: #9ca3af;
+}
+
+/* animation */
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.percent {
+  font-weight: 600;
+  color: white;
+}
+
